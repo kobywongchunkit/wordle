@@ -1,70 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wordle-green: #6aaa64;
+  --color-wordle-yellow: #c9b458;
+  --color-wordle-grey: #787c7e;
+  --color-wordle-darkgrey: #3a3a3c;
+  --color-wordle-lightgrey: #d3d6da;
+  --color-wordle-bg: #ffffff;
+  --color-wordle-bg-dark: #121213;
+  --color-key-bg: #d3d6da;
+  --color-key-bg-dark: #818384;
+  --color-tile-border: #d3d6da;
+  --color-tile-border-dark: #3a3a3c;
+  --color-tile-border-empty: #878a8c;
+}
+
 body {
-  text-align: center;
-  font-size: 1em;
-  font-family: verdana;
   margin: 0;
-}
-h1 {
-  font-size: 1.2em;
-  padding: 20px 0;
-  border-bottom: 1px solid #eee;
-  margin: 0 0 30px 0;
-  color: #333;
-}
-small{
-  color: rgb(255, 255, 255);
-}
-/* rows */
-.row {
-  text-align: center;
-  display: flex;
-  justify-content: center;
-}
-.row > div {
-  display: block;
-  width: 60px;
-  height: 60px;
-  border: 1px solid #bbb;
-  margin: 4px;
-  text-align: center;
-  line-height: 60px;
-  text-transform: uppercase;
-  font-weight: bold;
-  font-size: 2.5em;
-}
-.row > div.green {
-  background: #5ac85a;
-  border-color: #5ac85a;
-  color: #eee
-  /* animation: flip 0.5s ease forwards; */
-}
-.row > div.grey {
-  background: #a1a1a1;
-  border-color: #a1a1a1;
-  color: #eee
-  /* animation: flip 0.6s ease forwards; */
-}
-.row > div.yellow {
-  background: #e2cc68;
-  border-color: #e2cc68;
-  color: #eee
-  /* animation: flip 0.5s ease forwards; */
-}
-
-.modal {
-  background: rgba(80, 80, 80, 0.7);
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-}
-
-.modal div{
-  max-width: 480px;
-  background: #fff;
-  padding: 40px;
-  border-radius: 10px;
-  margin: 10% auto;
-  box-shadow: 2px 2px 10px rgb(0,0,0,0.3);
+  font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
