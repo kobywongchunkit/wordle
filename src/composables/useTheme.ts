@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { ref, watch } from 'vue'
 
 function getInitialTheme(): boolean {
   const stored = localStorage.getItem('wordle_theme')
@@ -7,15 +7,15 @@ function getInitialTheme(): boolean {
 }
 
 export function useTheme() {
-  const [dark, setDark] = useState(getInitialTheme)
+  const dark = ref(getInitialTheme())
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark)
-    localStorage.setItem('wordle_theme', dark ? 'dark' : 'light')
-  }, [dark])
+  watch(dark, (val) => {
+    document.documentElement.classList.toggle('dark', val)
+    localStorage.setItem('wordle_theme', val ? 'dark' : 'light')
+  }, { immediate: true })
 
   function toggle() {
-    setDark((d) => !d)
+    dark.value = !dark.value
   }
 
   return { dark, toggle }
