@@ -14,10 +14,10 @@ const defaultStats: GameStats = {
 export function loadStats(): GameStats {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return { ...defaultStats }
+    if (!raw) return { ...defaultStats, guessDistribution: [...defaultStats.guessDistribution] }
     return JSON.parse(raw) as GameStats
   } catch {
-    return { ...defaultStats }
+    return { ...defaultStats, guessDistribution: [...defaultStats.guessDistribution] }
   }
 }
 
