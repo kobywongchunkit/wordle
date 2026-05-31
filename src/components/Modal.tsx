@@ -24,6 +24,7 @@ function buildShareText(guesses: number, isCorrect: boolean, solution: string): 
 }
 
 export default function Modal({ isCorrect, turn, solution, stats, onPlayAgain }: Props) {
+  const overlayRef = useRef<HTMLDivElement>(null)
   const btnRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -38,6 +39,29 @@ export default function Modal({ isCorrect, turn, solution, stats, onPlayAgain }:
     return () => window.removeEventListener('keydown', handleEscape)
   }, [onPlayAgain])
 
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key !== 'Tab') return
+    const modal = overlayRef.current
+    if (!modal) return
+    const focusable = modal.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    )
+    if (focusable.length === 0) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (e.shiftKey) {
+      if (document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      }
+    } else {
+      if (document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+  }
+
   function handleShare() {
     const text = buildShareText(turn, isCorrect, solution)
     navigator.clipboard.writeText(text)
@@ -45,10 +69,12 @@ export default function Modal({ isCorrect, turn, solution, stats, onPlayAgain }:
 
   return (
     <div
+      ref={overlayRef}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
+      onKeyDown={handleKeyDown}
     >
       <div className="bg-white dark:bg-zinc-800 rounded-lg p-8 max-w-sm w-full mx-4 shadow-xl text-center">
         <h2 id="modal-title" className="text-3xl font-bold mb-2 dark:text-white">

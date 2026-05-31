@@ -41,6 +41,7 @@ export default function Keyboard({ statuses, onLetter, onEnter, onDelete }: Prop
                 className={`${base} ${size} ${style}`}
                 onClick={() => handleClick(key)}
                 aria-label={key}
+                aria-pressed={!!status}
               >
                 {key === 'Backspace' ? (
                   <svg xmlns="http://www.w3.org/2000/svg" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

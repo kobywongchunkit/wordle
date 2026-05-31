@@ -75,6 +75,14 @@ export default function Game({ solution, onNewGame }: Props) {
         onDelete={deleteLetter}
       />
 
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {state.isGameOver
+          ? state.isCorrect
+            ? `Correct! You guessed in ${state.turn} turns.`
+            : `Game over. The word was ${state.solution}.`
+          : `${state.turn + 1} of 6 guesses, ${state.currentGuess.length} letters typed`}
+      </div>
+
       {showModal && stats && (
         <Modal
           isCorrect={state.isCorrect}
