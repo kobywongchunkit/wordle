@@ -1,21 +1,27 @@
-import React, { useEffect, useState } from 'react';
-import Wordle from './components/Wordle';
+import Game from './components/Game'
+import { pickRandomWord } from './services/wordService'
+import { useState, useCallback } from 'react'
 
-const App: React.FC = () =>{
-  const [solution, setSolution] = useState<string>('')
+export default function App() {
+  const [solution, setSolution] = useState(pickRandomWord)
+  const [gameId, setGameId] = useState(0)
 
-  useEffect(() => {
-    fetch('https://random-word-api.herokuapp.com/word?length=5&lang=en')
-    .then(res => res.json())
-    .then(json => {
-      setSolution(json[0])
-    })
-  },[setSolution])
+  const handleNewGame = useCallback(() => {
+    setSolution(pickRandomWord())
+    setGameId((id) => id + 1)
+  }, [])
 
-  return <div className="App"> 
-      <h1>Wordle</h1>
-      <Wordle solution={solution}/>
-      <small>{solution}</small>
-  </div>
+  return (
+    <div className="min-h-dvh bg-white dark:bg-wordle-bg-dark flex flex-col items-center">
+      <header className="w-full border-b border-zinc-200 dark:border-zinc-700">
+        <h1 className="text-3xl font-bold text-center py-4 tracking-wide text-black dark:text-white">
+          Wordle
+        </h1>
+      </header>
+
+      <main className="flex-1 flex items-center justify-center py-8">
+        <Game key={gameId} solution={solution} onNewGame={handleNewGame} />
+      </main>
+    </div>
+  )
 }
-export default App;

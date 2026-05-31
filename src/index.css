@@ -13,6 +13,30 @@
   --color-tile-border: #d3d6da;
   --color-tile-border-dark: #3a3a3c;
   --color-tile-border-empty: #878a8c;
+
+  --animate-flip: flip 0.3s ease forwards;
+  --animate-shake: shake 0.4s ease forwards;
+  --animate-pop: pop 0.1s ease forwards;
+
+  @keyframes flip {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(-90deg); }
+    100% { transform: rotateX(0deg); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
 }
 
 body {
@@ -20,4 +44,8 @@ body {
   font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+small {
+  color: rgb(255, 255, 255);
 }
