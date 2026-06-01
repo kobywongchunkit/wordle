@@ -7,7 +7,8 @@ import { useTheme } from './composables/useTheme'
 const { dark, toggle } = useTheme()
 
 const gameKey = ref(0)
-const solution = ref(pickRandomWord())
+const params = new URLSearchParams(window.location.search)
+const solution = ref(params.get('solution') || pickRandomWord())
 
 function newGame() {
   solution.value = pickRandomWord()
