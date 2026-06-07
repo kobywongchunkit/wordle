@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc && vite build",
+"build:single": "vue-tsc && BUILD_SINGLE=true vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -26,6 +27,7 @@
     "tailwindcss": "^4.3.0",
     "typescript": "~6.0.2",
     "vite": "^8.0.14",
+    "vite-plugin-singlefile": "^2.3.3",
     "vitest": "^4.1.7",
     "vue-tsc": "^2.2.10"
   }
