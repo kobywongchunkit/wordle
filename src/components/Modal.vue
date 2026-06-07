@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, nextTick } from 'vue'
-import type { GameStats } from '../types/game'
+import { ref, onMounted, nextTick } from 'vue'
+import type { GameStats, GuessLetter } from '../types/game'
 
 const props = defineProps<{
   isCorrect: boolean
   turn: number
   solution: string
   stats: GameStats
+  guesses: (GuessLetter[] | null)[]
 }>()
 
 const emit = defineEmits<{ 'play-again': [] }>()
@@ -16,16 +17,7 @@ const playBtn = ref<HTMLElement | null>(null)
 
 onMounted(() => {
   nextTick(() => playBtn.value?.focus())
-  window.addEventListener('keydown', handleEscape)
 })
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleEscape)
-})
-
-function handleEscape(e: KeyboardEvent) {
-  if (e.key === 'Escape') emit('play-again')
-}
 
 function handleKeyDown(e: KeyboardEvent) {
   if (e.key !== 'Tab' || !overlay.value) return
@@ -44,8 +36,12 @@ function handleKeyDown(e: KeyboardEvent) {
 
 function buildShareText(): string {
   const lines = [`Wordle ${props.isCorrect ? props.turn : 'X'}/6`, '']
-  for (let i = 0; i < (props.isCorrect ? props.turn : 6); i++) {
-    lines.push('⬛'.repeat(5))
+  for (let i = 0; i < props.guesses.length; i++) {
+    const guess = props.guesses[i]
+    if (!guess) break
+    lines.push(guess.map((l) =>
+      l.status === 'green' ? '🟩' : l.status === 'yellow' ? '🟨' : '⬛'
+    ).join(''))
   }
   return lines.join('\n')
 }

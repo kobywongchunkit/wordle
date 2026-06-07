@@ -7,7 +7,6 @@ export function useGame(solution: string) {
   const turn = ref(0)
   const currentGuess = ref('')
   const guesses = ref<(GuessLetter[] | null)[]>(Array(MAX_GUESSES).fill(null))
-  const history = ref<string[]>([])
   const isCorrect = ref(false)
   const isGameOver = ref(false)
 
@@ -47,7 +46,6 @@ export function useGame(solution: string) {
     const formatted = formatGuess(currentGuess.value, solution)
     guesses.value[turn.value] = formatted
     isCorrect.value = currentGuess.value === solution
-    history.value.push(currentGuess.value)
     currentGuess.value = ''
     turn.value++
     isGameOver.value = isCorrect.value || turn.value >= MAX_GUESSES
@@ -58,7 +56,6 @@ export function useGame(solution: string) {
     turn,
     currentGuess,
     guesses,
-    history,
     isCorrect,
     isGameOver,
     keyboardStatuses,

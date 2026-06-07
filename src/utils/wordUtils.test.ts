@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { formatGuess, isWordValid, getKeyboardStatuses } from './wordUtils'
+import { formatGuess, isWordValid } from './wordUtils'
 
 describe('formatGuess', () => {
   it('marks exact matches as green', () => {
@@ -51,48 +51,5 @@ describe('isWordValid', () => {
 
   it('rejects empty string', () => {
     expect(isWordValid('')).toBe(false)
-  })
-})
-
-describe('getKeyboardStatuses', () => {
-  it('returns empty object with no guesses', () => {
-    expect(getKeyboardStatuses([], 'crane')).toEqual({})
-  })
-
-  it('aggregates statuses across guesses', () => {
-    const guesses = [
-      [
-        { key: 'c', status: 'grey' as const },
-        { key: 'r', status: 'yellow' as const },
-        { key: 'a', status: 'grey' as const },
-        { key: 'n', status: 'green' as const },
-        { key: 'e', status: 'yellow' as const },
-      ],
-    ]
-    const result = getKeyboardStatuses(guesses, 'crane')
-    expect(result.c).toBe('grey')
-    expect(result.r).toBe('yellow')
-    expect(result.n).toBe('green')
-  })
-
-  it('green overrides yellow and grey', () => {
-    const guesses = [
-      [
-        { key: 'a', status: 'yellow' as const },
-        { key: 'b', status: 'grey' as const },
-        { key: 'c', status: 'grey' as const },
-        { key: 'd', status: 'grey' as const },
-        { key: 'e', status: 'grey' as const },
-      ],
-      [
-        { key: 'a', status: 'green' as const },
-        { key: 'b', status: 'grey' as const },
-        { key: 'c', status: 'grey' as const },
-        { key: 'd', status: 'grey' as const },
-        { key: 'e', status: 'grey' as const },
-      ],
-    ]
-    const result = getKeyboardStatuses(guesses, 'crane')
-    expect(result.a).toBe('green')
   })
 })

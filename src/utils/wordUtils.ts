@@ -1,4 +1,4 @@
-import type { GuessLetter, LetterStatus } from '../types/game'
+import type { GuessLetter } from '../types/game'
 import { WORD_LENGTH } from '../constants/game'
 import { VALID_GUESSES } from '../constants/validGuesses'
 
@@ -34,25 +34,4 @@ export function isWordValid(word: string): boolean {
   return VALID_GUESSES.has(word)
 }
 
-export function getKeyboardStatuses(
-  guesses: (GuessLetter[] | null)[],
-  solution: string,
-): Record<string, LetterStatus> {
-  const statuses: Record<string, LetterStatus> = {}
 
-  for (const guess of guesses) {
-    if (!guess) continue
-    for (const letter of guess) {
-      const prev = statuses[letter.key]
-      if (letter.status === 'green') {
-        statuses[letter.key] = 'green'
-      } else if (letter.status === 'yellow' && prev !== 'green') {
-        statuses[letter.key] = 'yellow'
-      } else if (!prev) {
-        statuses[letter.key] = 'grey'
-      }
-    }
-  }
-
-  return statuses
-}

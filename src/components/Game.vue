@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useGame } from '../composables/useGame'
 import { isWordValid } from '../utils/wordUtils'
+import { WORD_LENGTH } from '../constants/game'
 import { updateStats } from '../utils/storage'
 import Grid from './Grid.vue'
 import Keyboard from './Keyboard.vue'
@@ -16,6 +17,8 @@ const stats = ref<ReturnType<typeof updateStats> | null>(null)
 const invalidShake = ref(false)
 
 function onKeyup(e: KeyboardEvent) {
+  if (showModal.value) return
+  if (e.key === 'Escape') { emit('new-game'); return }
   if (game.isGameOver.value) return
   if (e.key === 'Enter') { handleSubmit(); return }
   if (e.key === 'Backspace') { game.deleteLetter(); return }
@@ -23,7 +26,7 @@ function onKeyup(e: KeyboardEvent) {
 }
 
 function handleSubmit() {
-  if (game.currentGuess.value.length !== 5) return
+  if (game.currentGuess.value.length !== WORD_LENGTH) return
   if (!isWordValid(game.currentGuess.value)) {
     invalidShake.value = true
     setTimeout(() => invalidShake.value = false, 500)
@@ -76,6 +79,7 @@ onUnmounted(() => window.removeEventListener('keyup', onKeyup))
       :turn="game.turn.value"
       :solution="solution"
       :stats="stats"
+      :guesses="game.guesses.value"
       @play-again="emit('new-game')"
     />
   </div>
